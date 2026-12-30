@@ -11,6 +11,9 @@ import { useSnapshot } from '@/sources/bridge';
 import { useUpdateState, checkNow, applyUpdate, ОБНОВИЛИСЬ_ПРИ_СТАРТЕ, перечитатьВсё } from '@/platform/swUpdate';
 import HoldButton from '@/ui/HoldButton';
 import { APP_BUILD, APP_BUILT_AT, APP_EDITION, APP_VERSION, checkNativeUpdate, installApk, isNative, openApkDownload, platform, type ОтаБандл, useХодOta, ВЫПУСКАЕТСЯ_APK, ИЗДАНИЕ_РЕЛИЗА, ПРИЕХАЛО_ПРИ_СТАРТЕ, ССЫЛКИ, нативнаяСборка, откудаБандл, применитьOta, узнатьOta, вернутьВстроенный, useЗагрузкаИдёт } from '@/platform/appUpdate';
+import { useСрокПодписи } from '@/platform/подпись';
+import { остатокПодписи } from '@/domain/подпись';
+import { подписьДействуетДо, срокПодписиКоротко } from '@/слова/подпись';
 
 /* «О приложении» отдельным разделом (замечание с телефона).
 
@@ -36,6 +39,10 @@ export default function AboutSection({ onClose }: { onClose: () => void }) {
      смотрят его в тот момент, когда что-то не открылось. */
   const [оболочка, setОболочка] = useState<СостояниеОболочки>(ПУСТО);
   useEffect(() => { void состояниеОболочки().then(setОболочка); }, []);
+  /* Срок подписи iOS-сборки. Та же дата, что приходит обращением на «Сегодня», здесь видна
+     всегда, когда её удалось прочитать: заранее посмотреть срок можно и за неделю до конца. */
+  const подписьДо = useСрокПодписи();
+  const подпись = подписьДо != null ? остатокПодписи(подписьДо) : null;
   const оболочкаСлово = словоОболочки(оболочка);
   const снимок = useSnapshot();
   const издание = снимок?.edition ?? 'lite';
@@ -145,6 +152,13 @@ export default function AboutSection({ onClose }: { onClose: () => void }) {
         {снимок?.coreCommit && (
           <Row title="Ядро" value={снимок.coreCommit.slice(0, 7)} chevron={false}
             sub={снимок.bridgeRevision ? `мост ${снимок.bridgeRevision}` : undefined} />
+        )}
+        {/* Подпись — только когда её удалось прочитать (iOS): у веба и Android такого срока нет. */}
+        {подпись && (
+          <Row title="Подпись" chevron={false}
+            value={подпись.вышел ? 'срок вышел' : подписьДействуетДо(подпись.до)}
+            sub={подпись.вышел ? 'переустановите сборку'
+              : `осталось ${срокПодписиКоротко(подпись)}`} />
         )}
       </div>
 
