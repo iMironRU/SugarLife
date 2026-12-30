@@ -44,6 +44,7 @@
 		D1A00000000000000000113 /* КомандыСири.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1A00000000000000000112 /* КомандыСири.swift */; };
 		D1A00000000000000000109 /* СонИзЗдоровья.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1A00000000000000000108 /* СонИзЗдоровья.swift */; };
 		D1A0000000000000000038 /* Значок.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1A0000000000000000037 /* Значок.swift */; };
+		D1A0000000000000000120 /* Подпись.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1A0000000000000000121 /* Подпись.swift */; };
 		D1A0000000000000000015 /* СахарАтрибуты.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1A0000000000000000013 /* СахарАтрибуты.swift */; };
 /* End PBXBuildFile section */
 
@@ -77,6 +78,7 @@
 		D1A0000000000000000021 /* ИсторияСахара.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ИсторияСахара.swift"; sourceTree = "<group>"; };
 		D1A0000000000000000031 /* Тревоги.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Тревоги.swift"; sourceTree = "<group>"; };
 		D1A0000000000000000091 /* Разрешения.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Разрешения.swift"; sourceTree = "<group>"; };
+		D1A0000000000000000121 /* Подпись.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Подпись.swift"; sourceTree = "<group>"; };
 		D1A0000000000000000033 /* Громкость.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Громкость.swift"; sourceTree = "<group>"; };
 		D1A0000000000000000035 /* Сводка.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Сводка.swift"; sourceTree = "<group>"; };
 		D1A00000000000000000100 /* ЧтениеСнимка.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ЧтениеСнимка.swift"; sourceTree = "<group>"; };
@@ -153,6 +155,7 @@
 				D1A0000000000000000031 /* Тревоги.swift */,
 				D1A0000000000000000033 /* Громкость.swift */,
 				D1A0000000000000000091 /* Разрешения.swift */,
+				D1A0000000000000000121 /* Подпись.swift */,
 				D1A000000000000000009A /* Здоровье.swift */,
 				D1A00000000000000000B1 /* ЗдоровьеЗапись.swift */,
 				D1A0000000000000000035 /* Сводка.swift */,
@@ -378,6 +381,7 @@
 				D1A0000000000000000032 /* Тревоги.swift in Sources */,
 				D1A0000000000000000034 /* Громкость.swift in Sources */,
 				D1A0000000000000000090 /* Разрешения.swift in Sources */,
+				D1A0000000000000000120 /* Подпись.swift in Sources */,
 				D1A0000000000000000036 /* Сводка.swift in Sources */,
 				D1A00000000000000000101 /* ЧтениеСнимка.swift in Sources */,
 				D1A00000000000000000103 /* ПоверхностьЗначка.swift in Sources */,

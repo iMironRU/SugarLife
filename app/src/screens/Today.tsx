@@ -14,7 +14,7 @@ import Иконка from '@/ui/Иконка';
    на циферблате. Одно слово на два смысла в одном файле — заготовка для ошибки. */
 import { сколькоНазад, часы as наЧасах } from '@/слова/время';
 import { MealsSection, HistorySection } from '@/sections/lazy';
-import { restaurantOutline, warningOutline, waterOutline, moonOutline, pauseCircleOutline, batteryDeadOutline, chevronForward, timeOutline, musicalNotesOutline, cloudOfflineOutline } from 'ionicons/icons';
+import { restaurantOutline, warningOutline, waterOutline, moonOutline, pauseCircleOutline, batteryDeadOutline, chevronForward, timeOutline, musicalNotesOutline, cloudOfflineOutline, keyOutline } from 'ionicons/icons';
 import { useEffect, useRef, useState, useMemo } from 'react';
 import { useStore, refresh } from '@/sources/store';
 import { useUnit, useCarbUnit, toCarbs, carbUnitLabel, toUnits, unitLabel, fmt } from '@/domain/units';
@@ -55,6 +55,9 @@ import { DataGate } from '@/ui/NotConfigured';
 import { useStack } from '@/app/stackCtx';
 import Screen from '@/ui/Screen';
 import Notice, { NoticeStack } from '@/ui/Notice';
+import { useСрокПодписи } from '@/platform/подпись';
+import { остатокПодписи, пораСказатьОПодписи } from '@/domain/подпись';
+import { заголовокПодписи, пояснениеПодписи } from '@/слова/подпись';
 
 const DASH = '—';
 
@@ -94,6 +97,10 @@ export default function Today() {
   useCloseOnLeave(2, () => setFoodOpen(false)); // «Сегодня» — закрыть «Еду» при уходе
   const dev = data?.device || null;
   const { push, pop } = useStack();
+
+  /* СРОК ПОДПИСИ iOS-СБОРКИ. Дату отдаёт профиль, вшитый в сборку; null — не iOS или срок не
+     прочитался. Спрашиваем здесь, потому что обращение о подписи стоит в общей стопке. */
+  const подписьДо = useСрокПодписи();
 
   // общие расширенные данные (грузит панель) — события/резервуар
   const extras = useDeviceExtras();
@@ -452,6 +459,12 @@ export default function Today() {
     }
   };
 
+  /* Говорим о подписи только в последние двое суток (domain/подпись.ts): остальное время это
+     шум, а в последний день — уже поздно. */
+  const остатокПодписиСборки = подписьДо != null ? остатокПодписи(подписьДо) : null;
+  const огПодписи = остатокПодписиСборки && пораСказатьОПодписи(остатокПодписиСборки)
+    ? остатокПодписиСборки : null;
+
   return (
     <Screen tab={2} panel="full" обновить={обновитьВсё}>
           <DataGate>
@@ -786,6 +799,19 @@ export default function Today() {
               отложить={() => отложить('stuck', эпЗастой, Math.round(rstat.flatHours))}>
               А помпа не на паузе — инсулин должен расходоваться. Проверь подачу
               (окклюзия, катетер, датчик резервуара).
+            </Notice>
+          )}
+
+          {/* СРОК ПОДПИСИ iOS-СБОРКИ.
+
+              Приложение на телефоне живёт, пока действует профиль, — семь дней, потом не
+              открывается. Это единственный отказ, о котором не предупреждает ни что другое: он не
+              про сахар и не про прибор. Поэтому в общей стопке обращений, и только в последние
+              двое суток (domain/подпись.ts) — раньше это был бы шум, позже было бы поздно. */}
+          {огПодписи && (
+            <Notice id="подпись" вид="предупреждение" значок={keyOutline}
+              заголовок={заголовокПодписи(огПодписи)}>
+              {пояснениеПодписи(огПодписи)}
             </Notice>
           )}
           </NoticeStack>

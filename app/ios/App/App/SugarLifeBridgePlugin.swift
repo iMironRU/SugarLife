@@ -644,6 +644,7 @@ public class SugarLifeBridgePlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "openPermissionSettings", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "alarmVolume", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "setAlarmVolume", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "подпись", returnType: CAPPluginReturnPromise),
     ]
 
     /**
@@ -1758,6 +1759,15 @@ public class SugarLifeBridgePlugin: CAPPlugin, CAPBridgedPlugin {
        экрана. То же место, что и `ожидающаяЦель`, и по той же причине. */
     @objc func состояниеСети(_ call: CAPPluginCall) {
         call.resolve(["есть": Сеть.общая.сетьЕсть])
+    }
+
+    /* СРОК ПОДПИСИ СБОРКИ. Дата одна на весь срок жизни установленной сборки, поэтому читаем её
+       без кэша: файл маленький, а память между обновлениями по воздуху не переживает установку.
+       Профиля нет (симулятор) или не прочитался — пустой ответ: веб скажет «не знаем» и промолчит,
+       а не покажет выдуманный срок. */
+    @objc func подпись(_ call: CAPPluginCall) {
+        guard let до = ПодписьСборки.срок() else { call.resolve([:]); return }
+        call.resolve(["до": ISO8601DateFormatter().string(from: до)])
     }
 
     @objc func ожидающаяЦель(_ call: CAPPluginCall) {
